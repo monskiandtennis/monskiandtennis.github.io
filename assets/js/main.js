@@ -186,21 +186,26 @@ const translations = {
 };
 
 // Current language
-let currentLang = localStorage.getItem('lang') || 'en';
+const readStored = (key) => {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+};
+const writeStored = (key, value) => {
+  try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+};
+
+let currentLang = readStored('lang') || 'en';
 
 // Current theme (dark is default)
-let currentTheme = localStorage.getItem('theme') || 'dark';
+let currentTheme = readStored('theme') || 'dark';
 
 // DOM Ready
 document.addEventListener('DOMContentLoaded', function() {
   initTheme();
   initLanguage();
   initNavigation();
-  initSmoothScroll();
   initHeaderScroll();
   initGalleryFilter();
   initLightbox();
-  initAOS();
   setCurrentYear();
 });
 
@@ -221,9 +226,11 @@ function initTheme() {
 // Set Theme
 function setTheme(theme) {
   currentTheme = theme;
-  localStorage.setItem('theme', theme);
+  writeStored('theme', theme);
 
-  // Apply theme to document
+  // Apply theme to document; color-scheme keeps form controls and scrollbars in step
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  if (colorSchemeMeta) colorSchemeMeta.content = theme === 'light' ? 'light' : 'dark';
   if (theme === 'light') {
     document.documentElement.setAttribute('data-theme', 'light');
   } else {
@@ -247,11 +254,12 @@ function initLanguage() {
 // Set Language
 function setLanguage(lang) {
   currentLang = lang;
-  localStorage.setItem('lang', lang);
+  writeStored('lang', lang);
 
   // Update active button
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   });
 
   // Update HTML lang attribute
@@ -294,8 +302,9 @@ function initNavigation() {
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function() {
-      this.classList.toggle('active');
-      navMenu.classList.toggle('active');
+      const isOpen = navMenu.classList.toggle('active');
+      this.classList.toggle('active', isOpen);
+      this.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close menu when clicking a link
@@ -303,29 +312,10 @@ function initNavigation() {
       link.addEventListener('click', function() {
         navToggle.classList.remove('active');
         navMenu.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
-}
-
-// Smooth Scroll
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-
-      if (target) {
-        const headerHeight = document.querySelector('.site-header').offsetHeight;
-        const targetPosition = target.offsetTop - headerHeight;
-
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
 }
 
 // Header Scroll Effect
@@ -333,13 +323,9 @@ function initHeaderScroll() {
   const header = document.querySelector('.site-header');
 
   if (header) {
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
+    const update = () => header.classList.toggle('scrolled', window.scrollY > 40);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
   }
 }
 
@@ -377,18 +363,6 @@ function initLightbox() {
       touchNavigation: true,
       loop: true,
       autoplayVideos: true
-    });
-  }
-}
-
-// Initialize AOS (Animate On Scroll)
-function initAOS() {
-  if (typeof AOS !== 'undefined') {
-    AOS.init({
-      duration: 800,
-      easing: 'ease-out',
-      once: true,
-      offset: 100
     });
   }
 }

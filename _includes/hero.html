@@ -1,17 +1,51 @@
 <section class="hero" id="hero">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="Montreal Ski and Tennis" class="hero-logo">
-    <h1 class="hero-title" data-i18n="hero.title">Montreal Ski and Tennis</h1>
-    <p class="hero-subtitle" data-i18n="hero.subtitle">Professional Sports Instruction in Quebec</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary" data-i18n="hero.cta_primary">Book a Lesson</a>
-      <a href="#about" class="btn btn-secondary" data-i18n="hero.cta_secondary">Learn More</a>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-glow hero-glow--clay"></div>
+    <div class="hero-glow hero-glow--ice"></div>
+    <svg class="hero-lines" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <path d="M0 640 L1200 520" />
+      <path d="M180 800 L520 0" />
+      <path d="M760 800 L980 0" />
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span data-i18n="footer.location">Quebec, Canada</span>
+      </p>
+      <h1 class="hero-title" data-i18n="hero.title">Montreal Ski and Tennis</h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">Professional Sports Instruction in Quebec</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" data-i18n="hero.cta_primary">Book a Lesson</a>
+        <a href="#about" class="btn btn-ghost" data-i18n="hero.cta_secondary">Learn More</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>15+</strong><span data-i18n="about.credentials.2.title">Experience</span></li>
+        <li><strong>CSIA</strong><span data-i18n="nav.ski">Skiing</span></li>
+        <li><strong>CPR</strong><span data-i18n="about.credentials.1.title">CPR Certified</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-media">
+      <figure class="hero-frame hero-frame--video">
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
+          poster="{{ '/assets/images/web/hero-ski-poster.jpg' | relative_url }}"
+          data-src="{{ '/assets/videos/hero-ski.mp4' | relative_url }}" aria-label="Ski lesson on the slopes"></video>
+        <button class="video-toggle" id="heroVideoToggle" type="button" hidden>Pause</button>
+      </figure>
+      <figure class="hero-frame hero-frame--photo">
+        <img src="{{ '/assets/images/web/tennis-3.jpg' | relative_url }}" alt="Tennis court prepared for a lesson"
+          width="1400" height="1050" decoding="async">
+      </figure>
+      <div class="hero-badge" aria-hidden="true">
+        <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="">
+      </div>
     </div>
   </div>
-  <div class="hero-scroll">
-    <a href="#about" class="scroll-indicator">
-      <span class="scroll-arrow"></span>
-    </a>
-  </div>
+
+  <a href="#about" class="hero-scroll" aria-label="Scroll to About">
+    <span class="scroll-line"></span>
+  </a>
 </section>
